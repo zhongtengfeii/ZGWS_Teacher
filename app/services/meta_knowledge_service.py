@@ -6,6 +6,7 @@ from app.conf.meta_config import MetaConfig, TableConfig, MetricConfig
 from app.core.log import logger
 from app.models.es.value_info_es import ValueInfoEs
 from app.models.mysql.column_info_mysql import ColumnInfoMySQL
+from app.models.mysql.column_metric_mysql import ColumnMetricMySQL
 from app.models.mysql.metric_info_mysql import MetricInfoMySQL
 from app.models.mysql.table_info_mysql import TableInfoMySQL
 from app.models.qdrant.column_info_qdrant import ColumnInfoQdrant
@@ -274,6 +275,19 @@ class MetaKnowledgeService:
         pass
 
     async def _save_column_metric_to_meta(self, metrics: list[MetricConfig]):
-        pass
+        # 收集字段和指标关联信息
+        column_metrics: list[ColumnMetricMySQL] = []
+
+        for metric in metrics:
+            for column_id in metric.relevant_columns:
+                # 创建ColumnMetricMySQL对象
+                column_metric = ColumnMetricMySQL(
+                    column_id=column_id,
+                    metric_id=metric.name
+                )
+                column_metrics.append(column_metric)
+
+        # 保存字段和指标关联信息
+        self.meta_mysql_repo.save_column_metrics(column_metrics)
 
 

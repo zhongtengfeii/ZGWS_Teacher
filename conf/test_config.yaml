@@ -1,0 +1,18 @@
+# 1.json文件不能写任何注释
+# 2.相同数据量，yaml文件比json文件更小
+#{
+#  "name": "张三",
+#  "age": 23,
+#  "gender": "男",
+#  "friends": [
+#    "李四",
+#    "王五"
+#  ]
+#}
+
+name: 张三
+age: 23
+gender: 男
+friends:
+  - 李四
+  - 王五

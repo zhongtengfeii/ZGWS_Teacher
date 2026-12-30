@@ -22,3 +22,14 @@
 2026-12-29 16:57:30.583 | INFO     | request_id - 15ca9269-e241-4d33-9b17-b9341168ffa6 | app.services.meta_knowledge_service:build:70 - 保存指标信息
 2026-12-29 16:57:30.583 | INFO     | request_id - 98321eec-c3b7-45aa-a1b7-4593e16e2346 | app.services.meta_knowledge_service:build:74 - 为指标信息建立向量索引
 2026-12-29 16:57:30.612 | INFO     | request_id - 3e251884-5ac9-4135-a1ad-1ccae1664b30 | __main__:start_build:47 - 结束 构建元数据
+2026-12-30 14:07:02.889 | INFO     | request_id - a6c3ba4d-5f58-48f8-8835-d67d67cd9cb5 | __main__:start_build:19 - 开始 构建元数据
+2026-12-30 14:07:10.370 | INFO     | request_id - 96f36513-03df-4206-9ccc-58efe03f9e6a | app.services.meta_knowledge_service:build:40 - 开始 构建业务
+2026-12-30 14:07:14.458 | ERROR    | request_id - 2cb5c6bb-c189-4ece-9e75-4f1f5fd2891b | __main__:start_build:53 - 构建元数据失败：(asyncmy.errors.OperationalError) (2003, "Can't connect to MySQL server on 'localhost' ([WinError 1225] 远程计算机拒绝网络连接。)")
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-12-30 14:09:06.422 | INFO     | request_id - 6246e9bf-65aa-47de-af84-b3e1fd8bbd44 | __main__:start_build:19 - 开始 构建元数据
+2026-12-30 14:09:08.084 | INFO     | request_id - 8dce11de-da8d-46f8-a257-efdba7296ab7 | app.services.meta_knowledge_service:build:40 - 开始 构建业务
+2026-12-30 14:09:08.945 | INFO     | request_id - 5cfca599-6c49-4b3c-bae9-5da3127b9351 | app.services.meta_knowledge_service:build:57 - 保存表信息
+2026-12-30 14:09:08.945 | INFO     | request_id - 54e78761-499c-4902-b81e-a59b1f9e2d95 | app.services.meta_knowledge_service:build:61 - 保存字段信息
+2026-12-30 14:09:08.967 | ERROR    | request_id - 539024d6-a669-4d5c-9f45-3fd07be06fed | __main__:start_build:53 - 构建元数据失败：Server disconnected
+2026-12-30 14:10:56.406 | INFO     | request_id - 3d2b42dc-86b2-4804-97d0-4d9dd8b8711e | __main__:start_build:19 - 开始 构建元数据
+2026-12-30 14:11:03.717 | INFO     | request_id - 25a5a8f4-2213-4bf7-bfc5-a24119373d5e | app.services.meta_knowledge_service:build:40 - 开始 构建业务

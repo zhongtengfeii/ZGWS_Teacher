@@ -1,0 +1,24 @@
+2026-12-29 11:52:50.583 | ERROR    | request_id - ab203635-1ef1-44cb-a32d-de00e575bc60 | __main__:<module>:68 - 错误信息
+2026-12-29 15:34:12.293 | INFO     | request_id - 31bcf58b-6176-4d51-816f-fb97ff744f94 | __main__:start_build:19 - 开始 构建元数据
+2026-12-29 15:34:14.355 | INFO     | request_id - a133972a-a848-45fc-bbc2-7de87b9ce636 | app.services.meta_knowledge_service:build:31 - 开始 构建业务
+2026-12-29 15:39:52.952 | INFO     | request_id - d13bb914-0483-4c13-8188-12a632c9f07f | __main__:start_build:19 - 开始 构建元数据
+2026-12-29 15:39:54.518 | INFO     | request_id - bf49638f-efe3-4bfb-b857-3326034e54d6 | app.services.meta_knowledge_service:build:31 - 开始 构建业务
+2026-12-29 15:39:54.519 | INFO     | request_id - c320c072-d6e9-45ab-94f5-6daec6ec650e | __main__:start_build:47 - 结束 构建元数据
+2026-12-29 16:55:18.530 | INFO     | request_id - dc35e1e9-71a0-4fd3-a2f8-19a3c5a01114 | __main__:start_build:19 - 开始 构建元数据
+2026-12-29 16:55:20.053 | INFO     | request_id - db045811-3e1e-4270-a148-be527d301541 | app.services.meta_knowledge_service:build:34 - 开始 构建业务
+2026-12-29 16:55:20.254 | INFO     | request_id - 6452c30a-a512-4478-a965-24c3683e071f | app.services.meta_knowledge_service:build:51 - 保存表信息
+2026-12-29 16:55:20.254 | INFO     | request_id - f82705d5-cc1c-4b7f-822b-4d0118741d8c | app.services.meta_knowledge_service:build:55 - 保存字段信息
+2026-12-29 16:55:20.254 | INFO     | request_id - 66e56d76-53ac-47f0-8bf5-24d3877447a7 | app.services.meta_knowledge_service:build:59 - 为字段信息建立向量索引
+2026-12-29 16:55:20.255 | INFO     | request_id - 58ec094e-8a8d-4513-ae2c-6a03374ac285 | app.services.meta_knowledge_service:build:63 - 为字段取值建立全文索引
+2026-12-29 16:55:20.255 | INFO     | request_id - 00fc882a-5a7c-48a1-aff8-111bfd2bbfed | app.services.meta_knowledge_service:build:70 - 保存指标信息
+2026-12-29 16:55:20.255 | INFO     | request_id - 36555db2-95aa-49ed-8c93-a5f3561fbb81 | app.services.meta_knowledge_service:build:74 - 为指标信息建立向量索引
+2026-12-29 16:55:20.286 | INFO     | request_id - 4413cb15-8244-47f9-8954-176fb5834271 | __main__:start_build:47 - 结束 构建元数据
+2026-12-29 16:57:28.990 | INFO     | request_id - 554f440b-1869-41a8-a8e4-4f9e249fd17f | __main__:start_build:19 - 开始 构建元数据
+2026-12-29 16:57:30.501 | INFO     | request_id - 808f2db1-1f81-4dc4-a7bf-98271c204aed | app.services.meta_knowledge_service:build:34 - 开始 构建业务
+2026-12-29 16:57:30.583 | INFO     | request_id - 70d54e62-45e6-4ba5-b257-ab83c19fa27e | app.services.meta_knowledge_service:build:51 - 保存表信息
+2026-12-29 16:57:30.583 | INFO     | request_id - ac1c974e-e492-4ee8-97a1-78fda0a18a6a | app.services.meta_knowledge_service:build:55 - 保存字段信息
+2026-12-29 16:57:30.583 | INFO     | request_id - 443313d1-3566-4de6-88f1-c33c377ecc95 | app.services.meta_knowledge_service:build:59 - 为字段信息建立向量索引
+2026-12-29 16:57:30.583 | INFO     | request_id - 59a67413-6d92-4ac9-8a06-4a4d69821d4a | app.services.meta_knowledge_service:build:63 - 为字段取值建立全文索引
+2026-12-29 16:57:30.583 | INFO     | request_id - 15ca9269-e241-4d33-9b17-b9341168ffa6 | app.services.meta_knowledge_service:build:70 - 保存指标信息
+2026-12-29 16:57:30.583 | INFO     | request_id - 98321eec-c3b7-45aa-a1b7-4593e16e2346 | app.services.meta_knowledge_service:build:74 - 为指标信息建立向量索引
+2026-12-29 16:57:30.612 | INFO     | request_id - 3e251884-5ac9-4135-a1ad-1ccae1664b30 | __main__:start_build:47 - 结束 构建元数据

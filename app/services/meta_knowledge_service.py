@@ -10,6 +10,7 @@ from app.models.mysql.column_metric_mysql import ColumnMetricMySQL
 from app.models.mysql.metric_info_mysql import MetricInfoMySQL
 from app.models.mysql.table_info_mysql import TableInfoMySQL
 from app.models.qdrant.column_info_qdrant import ColumnInfoQdrant
+from app.models.qdrant.metric_info_qdrant import MetricInfoQdrant
 from app.repositories.es.value_es_repository import ValueEsRepository
 from app.repositories.mysql.dw_mysql_repository import DwMysqlRepository
 from app.repositories.mysql.meta_mysql_repository import MetaMysqlRepository
@@ -272,7 +273,79 @@ class MetaKnowledgeService:
         return metric_infos
 
     async def _save_metric_infos_to_qdrant(self, metrics: list[MetricInfoMySQL]):
-        pass
+        # 遍历metrics列表，对每一个metric中的name字段、description字段以及alias中的每一个值进行向量化
+        # 每一个point包含 id vector  payload
+        # point = {
+        #     id: uuid.uuid4(),
+        #     payload: {column_info},
+        #     vector: 对name字段向量化（效率低）
+        # }
+
+        # 收集所有point的信息
+        points: list[dict] = []
+
+        for metric in metrics:
+            payload = MetricInfoQdrant(
+                id=metric.id,
+                name=metric.name,
+                description=metric.description,
+                alias=metric.alias,
+                relevant_columns=metric.relevant_columns
+            )
+            # 处理name字段
+            points.append({
+                "id": uuid.uuid4(),
+                "text": metric.name,  # 需要向量化的文本
+                "payload": payload
+            })
+
+            # 处理description字段
+            points.append({
+                "id": uuid.uuid4(),
+                "text": metric.description,  # 需要向量化的文本
+                "payload": payload
+            })
+
+            # 处理alias字段
+            for alia in metric.alias:
+                points.append({
+                    "id": uuid.uuid4(),
+                    "text": alia,  # 需要向量化的文本
+                    "payload": payload
+                })
+
+        # 获取所有需要向量化的文本
+        texts = [point['text'] for point in points]
+        # vectors = client.embed_documents(texts) 不能一次向量化所有文本
+
+        # 没批向量化的数量
+        batch_size = 10
+
+        # 收集所有向量
+        vectors: list[list[float]] = []
+
+        for i in range(0, len(texts), batch_size):
+            # i - 0
+            # i - 10
+            # i - 20
+            # ...
+            # 获取一批向量文本
+            batch_texts = texts[i:i + batch_size]
+
+            # 向量化一批文本
+            batch_vectors = await self.embedding_client.aembed_documents(batch_texts)
+
+            # vectors.append(batch_vectors) 三维列表
+            vectors.extend(batch_vectors)  # 二维列表
+
+        # 获取所有的id
+        ids: list[str] = [point['id'] for point in points]
+
+        # 获取所有的payload
+        payloads: list[MetricInfoQdrant] = [point['payload'] for point in points]
+
+        # 保存字段信息到qdrant
+        await self.metric_qdrant_repo.upsert_metric_vectors(ids, vectors, payloads)
 
     async def _save_column_metric_to_meta(self, metrics: list[MetricConfig]):
         # 收集字段和指标关联信息

@@ -251,7 +251,24 @@ class MetaKnowledgeService:
         await self.value_es_repo.insert_values(value_infos)
 
     async def _save_metric_infos_to_meta(self, metrics: list[MetricConfig]) -> list[MetricInfoMySQL]:
-        pass
+        # 收集指标信息
+        metric_infos: list[MetricInfoMySQL] = []
+
+        for metric in metrics:
+            # 创建MetricInfoMySQL对象
+            metric_info = MetricInfoMySQL(
+                id=metric.name,
+                name=metric.name,
+                description=metric.description,
+                relevant_columns=metric.relevant_columns,
+                alias=metric.alias
+            )
+            metric_infos.append(metric_info)
+
+        # 保存指标信息
+        self.meta_mysql_repo.save_metric_infos(metric_infos)
+
+        return metric_infos
 
     async def _save_metric_infos_to_qdrant(self, metrics: list[MetricInfoMySQL]):
         pass

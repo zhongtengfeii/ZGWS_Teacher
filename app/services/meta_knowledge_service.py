@@ -4,6 +4,7 @@ from langchain_huggingface import HuggingFaceEndpointEmbeddings
 
 from app.conf.meta_config import MetaConfig, TableConfig, MetricConfig
 from app.core.log import logger
+from app.models.es.value_info_es import ValueInfoEs
 from app.models.mysql.column_info_mysql import ColumnInfoMySQL
 from app.models.mysql.metric_info_mysql import MetricInfoMySQL
 from app.models.mysql.table_info_mysql import TableInfoMySQL
@@ -212,7 +213,42 @@ class MetaKnowledgeService:
         await self.column_qdrant_repo.upsert_column_vectors(ids, vectors, payloads)
 
     async def _save_column_values_to_es(self, tables: list[TableConfig], column_infos: list[ColumnInfoMySQL]):
-        pass
+        # 遍历配置中的tables表信息，判断字段是否建立全文索引
+        # 查询dw库取出需要建立全文索引的字段的所有值
+        # 为每一个字段的值创建对应的文档信息（ValueInfoEs对象）
+
+        # 收集配置中所有字段的sync
+        # {column_id : sync[bool]}
+        column_sync_dict: dict[str, bool] = {}
+
+        value_infos: list[ValueInfoEs] = []
+
+        for table in tables:
+            for column in table.columns:
+                column_sync_dict[f"{table.name}.{column.name}"] = column.sync
+
+        for column_info in column_infos:
+            # 判断字段是否需要建立全文索引
+            if column_sync_dict.get(column_info.id, False):
+                # 查询dw库取出需要建立全文索引的字段的所有值
+                values: list = await self.dw_mysql_repo.get_column_values(column_info.table_id, column_info.name,
+                                                                          10000000)
+
+                for value in values:
+                    # 为每一个字段的值创建对应的文档信息（ValueInfoEs对象）
+                    value_info = ValueInfoEs(
+                        id=f"{column_info.id}.{value}",
+                        value=value,
+                        column_name=column_info.name,
+                        table_name=column_info.table_id,
+                        type=column_info.type,
+                        column_id=column_info.id,
+                        table_id=column_info.table_id
+                    )
+                    value_infos.append(value_info)
+
+        # 保存字段取值信息
+        await self.value_es_repo.insert_values(value_infos)
 
     async def _save_metric_infos_to_meta(self, metrics: list[MetricConfig]) -> list[MetricInfoMySQL]:
         pass

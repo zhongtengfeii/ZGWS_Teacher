@@ -32,3 +32,8 @@ class DwMysqlRepository:
 
     async def to_validate_sql(self, sql: str):
         await self.session.execute(text(f"explain {sql}"))
+
+    async def to_execute_sql(self, sql: str) -> list[dict]:
+        results = await self.session.execute(text(sql))
+        return [dict(row) for row in results.mappings().all()]
+

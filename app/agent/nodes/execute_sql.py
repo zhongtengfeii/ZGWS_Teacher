@@ -2,11 +2,24 @@ from langgraph.runtime import Runtime
 
 from app.agent.context import DataAgentContext
 from app.agent.state import DataAgentState
+from app.core.log import logger
 
 
-def execute_sql(state: DataAgentState, runtime: Runtime[DataAgentContext]):
+async def execute_sql(state: DataAgentState, runtime: Runtime[DataAgentContext]):
     # 给前端输出的内容
     runtime.stream_writer({"stage": "执行SQL"})
 
-    # 更新状态数据
-    return {}
+    try:
+        sql = state['sql']
+        dw_mysql_repo = runtime.context['dw_mysql_repo']
+
+        # 执行sql
+        results: list[dict] = await dw_mysql_repo.to_execute_sql(sql)
+
+        logger.info(f"执行SQL：{results}")
+
+        runtime.stream_writer({"result": results})
+
+    except Exception as e:
+        logger.error(f"执行SQL失败：{str(e)}")
+        raise e

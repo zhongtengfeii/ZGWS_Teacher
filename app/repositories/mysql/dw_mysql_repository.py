@@ -29,3 +29,6 @@ class DwMysqlRepository:
             'dialect': dialect,
             'version': version
         }
+
+    async def to_validate_sql(self, sql: str):
+        await self.session.execute(text(f"explain {sql}"))

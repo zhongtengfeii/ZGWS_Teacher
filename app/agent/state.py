@@ -24,6 +24,15 @@ class MetricInfoState(TypedDict):
     relevant_columns: list
     alias: list
 
+class DateInfoState(TypedDict):
+    date: str # 年月日
+    weekday: str # 星期
+    quarter: str # Q1-Q4
+
+class DBInfoState(TypedDict):
+    version: str # 数据库版本
+    dialect: str # 方言（数据库名称）
+
 # 通常存储可变数据
 class DataAgentState(TypedDict):
     query: str
@@ -33,4 +42,6 @@ class DataAgentState(TypedDict):
     recall_values: list[ValueInfoEs]
     table_infos: list[TableInfoState]
     metric_infos: list[MetricInfoState]
+    date_info: DateInfoState
+    db_info: DBInfoState
     error: str | None

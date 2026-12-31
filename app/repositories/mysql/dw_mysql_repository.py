@@ -18,3 +18,14 @@ class DwMysqlRepository:
         result = await self.session.execute(text(sql))
 
         return list(result.scalars().all())
+
+    async def get_db_info(self)->dict:
+        result = await self.session.execute(text('select version()'))
+        version = result.scalar()
+
+        dialect = self.session.get_bind().dialect.name
+
+        return {
+            'dialect': dialect,
+            'version': version
+        }

@@ -12,12 +12,17 @@ class ColumnInfoState(TypedDict):
     alias: list
     description: str
 
-
 class TableInfoState(TypedDict):
     name: str
     role: str
     description: str
     columns: list[ColumnInfoState]
+
+class MetricInfoState(TypedDict):
+    name: str
+    description: str
+    relevant_columns: list
+    alias: list
 
 # 通常存储可变数据
 class DataAgentState(TypedDict):
@@ -27,4 +32,5 @@ class DataAgentState(TypedDict):
     recall_metrics: list[MetricInfoQdrant]
     recall_values: list[ValueInfoEs]
     table_infos: list[TableInfoState]
+    metric_infos: list[MetricInfoState]
     error: str | None

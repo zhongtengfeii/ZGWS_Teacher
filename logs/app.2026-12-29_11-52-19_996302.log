@@ -1,8 +1,0 @@
-2026-12-29 11:52:19.997 | INFO     | request_id - 17067728-3528-41ff-b216-99f55fd237e7 | __main__:<module>:66 - 普通信息
-2026-12-29 11:52:19.998 | WARNING  | request_id - b590c034-63c3-4315-838f-8fdb54cde20c | __main__:<module>:67 - 警告信息
-2026-12-29 11:52:19.998 | ERROR    | request_id - ee5a4821-4725-48a0-bf53-f55633c72919 | __main__:<module>:68 - 错误信息
-2026-12-29 11:52:46.674 | INFO     | request_id - 31a277e6-712a-4a9e-ae26-a23c9d4b5698 | __main__:<module>:66 - 普通信息
-2026-12-29 11:52:46.674 | WARNING  | request_id - 225273a9-05ce-481c-950f-340cbb12e79d | __main__:<module>:67 - 警告信息
-2026-12-29 11:52:46.674 | ERROR    | request_id - 15c0d09e-6dcd-493f-a36d-29d1172ab405 | __main__:<module>:68 - 错误信息
-2026-12-29 11:52:50.583 | INFO     | request_id - b31d1e99-0fef-459b-a04b-efd31aea19da | __main__:<module>:66 - 普通信息
-2026-12-29 11:52:50.583 | WARNING  | request_id - 63c8bfb3-4ead-4d8f-b987-6624ba6bd803 | __main__:<module>:67 - 警告信息

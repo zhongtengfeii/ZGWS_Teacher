@@ -56,3 +56,13 @@ class MetricQdrantRepository:
                     for n in range(len(batch_ids))
                 ],
             )
+
+    async def search(self, vector: list[float]) -> list[MetricInfoQdrant]:
+        # 查询数据
+        results = await self.client.query_points(
+            collection_name=self.collection_name,
+            query=vector,
+            score_threshold=0.6  # 阈值，低于阈值的结果不返回
+        )
+        # return [point.payload for point in results.points] # [{},{},{}]
+        return [MetricInfoQdrant(**point.payload) for point in results.points]
